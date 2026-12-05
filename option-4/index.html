@@ -833,7 +833,7 @@ footer{background:var(--ink);color:var(--cream);padding:60px 0 40px;border-radiu
   }
 
   /* nav state + mobile CTA */
-  var nav=$('#nav'), lastY=0, hero=$('#home'), contact=$('#contact');
+  var nav=$('#nav'), lastY=0, hero=$('#home'), contact=$('#reach')||$('#contact');
   function onScroll(){
     var y=window.scrollY||0, open=links.classList.contains('open');
     nav.classList.toggle('solid', y>30);
