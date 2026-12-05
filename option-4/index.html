@@ -257,7 +257,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 html:not(.hs-on) .dz-viewport{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
 html:not(.hs-on) .dz-grid .dz{scroll-snap-align:start}
 .dz-grid{display:flex;gap:clamp(18px,2vw,26px);width:max-content}
-.dz-grid .dz{flex:0 0 clamp(300px,30vw,420px)}
+.dz-grid .dz{flex:0 0 clamp(240px,min(30vw,calc((100vh - 400px) * 1.6)),420px)}
+.hs-on #designs > .sec-cta{display:none}
+@media (min-width:768px) and (max-height:820px){
+  .designs.sec{padding:36px 0}
+  .designs .con{font-size:clamp(40px,4.6vw,66px)}
+  .designs .eyebrow{margin-bottom:10px}
+  .dz-viewport{margin-top:18px}
+  .dz-grid .dz{flex-basis:clamp(220px,min(30vw,calc((100vh - 300px) * 1.6)),420px)}
+  .dz-note{display:none}
+}
 .dz-hint-row{display:flex;align-items:center;gap:12px;margin:22px 0 0;font:700 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#CDEFEA}
 .dz-hint-row i{position:relative;display:block;width:120px;height:4px;border-radius:2px;background:rgba(255,241,220,.2);overflow:hidden}
 .dz-hint-row i::after{content:"";position:absolute;inset:0;background:var(--cream);transform-origin:left;transform:scaleX(var(--p,0))}
@@ -317,7 +326,7 @@ html:not(.hs-on) .dz-grid .dz{scroll-snap-align:start}
 .pin-label{position:absolute;left:0;top:0;z-index:2;display:grid;gap:3px;padding:10px 14px;border-radius:12px;background:rgba(20,40,38,.55);border:1px solid rgba(255,241,220,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cream);white-space:nowrap;pointer-events:none;transform:translateY(-50%) rotate(-4deg);transition:opacity .4s}
 .pin-label b{font:800 semi-expanded 17px/1.1 var(--f-body)}
 .pin-label span{font:700 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#CDEFEA}
-.reach-globe:not(.gl-on) .pin-label{left:52%;top:36%}
+.reach-globe:not(.gl-on) .pin-label{display:none}
 @media (max-width:900px){
   .reach-panel{grid-template-columns:1fr;border-radius:28px}
   .reach-globe{min-height:min(92vw,420px);order:-1}
@@ -923,7 +932,7 @@ footer{background:var(--ink);color:var(--cream);padding:60px 0 40px;border-radiu
     gsap.matchMedia().add('(min-width: 768px)',function(){
       document.documentElement.classList.add('hs-on');
       function dist(){ return Math.max(0, dzTrack.scrollWidth - dzView.clientWidth); }
-      var tw=gsap.to(dzTrack,{x:function(){return -dist();},ease:'none',scrollTrigger:{trigger:'#designs',start:'top top',end:function(){return '+='+dist();},pin:true,scrub:.8,anticipatePin:1,invalidateOnRefresh:true,
+      var tw=gsap.to(dzTrack,{x:function(){return -dist();},ease:'none',scrollTrigger:{trigger:'#designs',start:'top top',end:function(){return '+='+Math.round(dist()*.6);},pin:true,scrub:.8,anticipatePin:1,invalidateOnRefresh:true,
         onUpdate:function(self){ if(dzBar) dzBar.style.setProperty('--p',self.progress.toFixed(3)); }}});
       /* keyboard: bring a focused card into view inside the pinned row */
       function onFocus(e){ var card=e.target.closest('.dz'); if(!card) return; var st=tw.scrollTrigger, d=dist(); if(!st||!d) return;
@@ -985,7 +994,6 @@ function init(THREE){
   const PIN=ll(50,-122.5);
   const base='../img/earth/', loader=new THREE.TextureLoader();
   const load=n=>new Promise((res,rej)=>loader.load(base+n,res,undefined,rej));
-  Promise.all(['earth_lights_2048.png','earth_specular_2048.jpg']).then(()=>{}).catch(()=>{});
   Promise.all(['earth_lights_2048.png','earth_specular_2048.jpg'].map(load)).then(([night,spec])=>{
     const mat=new THREE.ShaderMaterial({
       uniforms:{uNight:{value:night},uSpec:{value:spec},uL:{value:new THREE.Vector3(-.55,.75,.55).normalize()}},
@@ -1021,7 +1029,7 @@ function init(THREE){
     const rings=[add(new THREE.RingGeometry(.06,.068,48),0xFF9636,.9),add(new THREE.RingGeometry(.06,.068,48),0x8FD6CE,.9)];
     /* face the pin to the camera, then sway around it */
     const a0=Math.atan2(-PIN.x,PIN.z);
-    function size(){ const w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+    function size(){ const w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.position.z=camera.aspect<1?5.1:4.6; camera.updateProjectionMatrix(); }
     size(); addEventListener('resize',size);
     box.classList.add('gl-on');
     const t0=performance.now();
@@ -1038,6 +1046,7 @@ function init(THREE){
       const px=(v.x*.5+.5)*cr.width+cr.left-br.left, py=(-v.y*.5+.5)*cr.height+cr.top-br.top, lw=label.offsetWidth; let lx=px+26, ly=py;
       if(lx+lw>br.width-6) lx=px-26-lw;
       if(lx<6){ lx=Math.min(Math.max(6,px-lw/2),br.width-lw-6); ly=py+48; }
+      const lh=label.offsetHeight; ly=Math.min(Math.max(lh/2+6,ly),br.height-lh/2-6);
       label.style.left=lx+'px'; label.style.top=ly+'px';
       label.style.opacity=facing>.25?1:0;
     }
