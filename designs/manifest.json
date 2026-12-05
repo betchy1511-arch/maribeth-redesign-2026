@@ -124,5 +124,12 @@
   "poster": "bathroom-remodel-landing-page.jpg",
   "niche": "Bathroom remodel landing page",
   "kind": "landing page"
+ },
+ {
+  "slug": "sod-company-homepage",
+  "file": "sod-company-homepage.mp4",
+  "poster": "sod-company-homepage.jpg",
+  "niche": "Sod installation company homepage",
+  "kind": "homepage"
  }
 ]
