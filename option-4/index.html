@@ -1029,7 +1029,7 @@ function init(THREE){
     const rings=[add(new THREE.RingGeometry(.06,.068,48),0xFF9636,.9),add(new THREE.RingGeometry(.06,.068,48),0x8FD6CE,.9)];
     /* face the pin to the camera, then sway around it */
     const a0=Math.atan2(-PIN.x,PIN.z);
-    function size(){ const w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.position.z=camera.aspect<1?5.1:4.6; camera.updateProjectionMatrix(); }
+    function size(){ const w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.position.z=camera.aspect<1?1.16/Math.tan(Math.atan(Math.tan(15*Math.PI/180)*camera.aspect)):4.6; camera.updateProjectionMatrix(); }
     size(); addEventListener('resize',size);
     box.classList.add('gl-on');
     const t0=performance.now();
