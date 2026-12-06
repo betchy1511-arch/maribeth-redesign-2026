@@ -412,8 +412,12 @@ footer{background:var(--ink);color:var(--cream);padding:60px 0 40px;border-radiu
 }
 /* Mobile overflow fix 2026-12-07: let single-column grids shrink below their longest word, wrap long headings */
 @media (max-width:1080px){
-  .hero-grid,.how-grid,.contact-grid,.reach-panel{grid-template-columns:minmax(0,1fr)}
-  .hero-grid>*,.how-grid>*,.contact-grid>*,.reach-panel>*{min-width:0}
+  .hero-grid,.how-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid>*,.how-grid>*,.contact-grid>*{min-width:0}
+}
+@media (max-width:900px){
+  .reach-panel{grid-template-columns:minmax(0,1fr)}
+  .reach-panel>*{min-width:0}
 }
 @media (max-width:760px){
   .slot,.can,.work,.duo,.row2{grid-template-columns:minmax(0,1fr)}
