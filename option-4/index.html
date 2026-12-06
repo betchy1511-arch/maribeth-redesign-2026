@@ -432,13 +432,13 @@ footer{background:var(--ink);color:var(--cream);padding:60px 0 40px;border-radiu
   .cert i{width:clamp(72px,24vw,96px)}
   .drop-stage{grid-template-columns:minmax(0,1fr)}
   .drop-stage>*{min-width:0;max-width:100%}
-  .drop h2{font-size:clamp(36px,13vw,48px)}
-  .case .meta{flex-wrap:wrap}
+  .drop h2{font-size:clamp(36px,min(13vw,max(48px,7vw)),104px)}
   .logo{min-width:0;overflow:hidden}
   .logo i,.menu-btn{flex:none}
 }
 @media (max-width:360px){
   .logo{font-size:15px}
+  .case .meta{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
