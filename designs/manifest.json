@@ -91,6 +91,62 @@
   "kind": "homepage"
  },
  {
+  "slug": "thai-restaurant-homepage-editorial",
+  "file": "thai-restaurant-homepage-editorial.mp4",
+  "poster": "thai-restaurant-homepage-editorial.jpg",
+  "niche": "Thai restaurant homepage, editorial concept",
+  "kind": "homepage"
+ },
+ {
+  "slug": "thai-restaurant-homepage-kitchen",
+  "file": "thai-restaurant-homepage-kitchen.mp4",
+  "poster": "thai-restaurant-homepage-kitchen.jpg",
+  "niche": "Thai restaurant homepage, kitchen concept",
+  "kind": "homepage"
+ },
+ {
+  "slug": "thai-restaurant-menu-page",
+  "file": "thai-restaurant-menu-page.mp4",
+  "poster": "thai-restaurant-menu-page.jpg",
+  "niche": "Thai restaurant menu page",
+  "kind": "inner page"
+ },
+ {
+  "slug": "thai-restaurant-about-page",
+  "file": "thai-restaurant-about-page.mp4",
+  "poster": "thai-restaurant-about-page.jpg",
+  "niche": "Thai restaurant about page",
+  "kind": "inner page"
+ },
+ {
+  "slug": "thai-restaurant-contact-page",
+  "file": "thai-restaurant-contact-page.mp4",
+  "poster": "thai-restaurant-contact-page.jpg",
+  "niche": "Thai restaurant contact page",
+  "kind": "inner page"
+ },
+ {
+  "slug": "thai-restaurant-reservations-page",
+  "file": "thai-restaurant-reservations-page.mp4",
+  "poster": "thai-restaurant-reservations-page.jpg",
+  "niche": "Thai restaurant reservations page",
+  "kind": "inner page"
+ },
+ {
+  "slug": "thai-restaurant-guides-page",
+  "file": "thai-restaurant-guides-page.mp4",
+  "poster": "thai-restaurant-guides-page.jpg",
+  "niche": "Thai restaurant blog guides page",
+  "kind": "inner page"
+ },
+ {
+  "slug": "thai-restaurant-guide-article",
+  "file": "thai-restaurant-guide-article.mp4",
+  "poster": "thai-restaurant-guide-article.jpg",
+  "niche": "Thai restaurant blog article",
+  "kind": "blog article"
+ },
+ {
   "slug": "ai-automation-homepage",
   "file": "ai-automation-homepage.mp4",
   "poster": "ai-automation-homepage.jpg",
