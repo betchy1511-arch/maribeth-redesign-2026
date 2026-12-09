@@ -21,6 +21,34 @@
   "kind": "homepage"
  },
  {
+  "slug": "gutter-homepage-big-picture",
+  "file": "gutter-homepage-big-picture.mp4",
+  "poster": "gutter-homepage-big-picture.jpg",
+  "niche": "Gutter company homepage, photo-led concept",
+  "kind": "homepage"
+ },
+ {
+  "slug": "gutter-homepage-rain-story",
+  "file": "gutter-homepage-rain-story.mp4",
+  "poster": "gutter-homepage-rain-story.jpg",
+  "niche": "Gutter company homepage, illustrated rain story",
+  "kind": "homepage"
+ },
+ {
+  "slug": "gutter-homepage-design-one",
+  "file": "gutter-homepage-design-one.mp4",
+  "poster": "gutter-homepage-design-one.jpg",
+  "niche": "Gutter company homepage, watercolor intro concept",
+  "kind": "homepage"
+ },
+ {
+  "slug": "gutter-homepage-motion-concept",
+  "file": "gutter-homepage-motion-concept.mp4",
+  "poster": "gutter-homepage-motion-concept.jpg",
+  "niche": "Gutter company homepage, animated illustration concept",
+  "kind": "homepage"
+ },
+ {
   "slug": "roofing-location-page",
   "file": "roofing-location-page.mp4",
   "poster": "roofing-location-page.jpg",
